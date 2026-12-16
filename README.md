@@ -75,3 +75,11 @@ vendor/open-code-review comes from [Alibaba's repository](https://github.com/ali
 Try `$open-code-review-delegate review my changes` in Codex. This mode
 uses your coding agent without a separate OCR provider key. Test file selection
 in a repository with `ocr delegate preview --commit HEAD`.
+
+## Writing for Agents and Wizard
+
+Use `$writing-for-agents` to edit agent instructions and `$wizard` to create
+interactive Bash guides for steps that require human input. Both are bundled
+from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3)
+under the MIT license. To install just these two offline, run
+`node install-mattpocock.mjs`. Existing skill folders are preserved.

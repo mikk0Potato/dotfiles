@@ -72,3 +72,4 @@ if (!existsSync(join(graphSkill, 'SKILL.md'))) throw new Error('Check Graphify s
 console.log('Graphify', version, 'available in', bin);
 await import('./install-impeccable.mjs');
 await import('./install-ocr.mjs');
+await import('./install-mattpocock.mjs');
