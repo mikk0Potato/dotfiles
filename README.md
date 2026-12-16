@@ -39,3 +39,9 @@ solutions. The standalone skill omits the plugin's automatic hooks.
 Invoke `$caveman` for terse answers. Setup installs the standalone
 [Caveman skill](https://github.com/JuliusBrussee/caveman) with the same
 commit pinning, checksum verification and existing-directory protection as Ponytail.
+
+## Humanizer
+
+Use `$humanizer` to edit a draft for more natural wording. Setup installs the
+standalone [Humanizer skill](https://github.com/blader/humanizer) from a
+pinned commit and verifies its checksum before writing the file.

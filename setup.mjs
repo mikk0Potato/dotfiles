@@ -22,13 +22,13 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const home = process.env.CODEX_HOME || join(homedir(), '.codex');
-async function installSkill(name, repo, revision, checksum) {
+async function installSkill(name, repo, revision, checksum, path = `skills/${name}/SKILL.md`) {
   const skill = join(home, 'skills', name);
   if (existsSync(skill)) {
     console.log('Preserved existing directory:', skill);
     return;
   }
-  const response = await fetch(`https://raw.githubusercontent.com/${repo}/${revision}/skills/${name}/SKILL.md`);
+  const response = await fetch(`https://raw.githubusercontent.com/${repo}/${revision}/${path}`);
   if (!response.ok) throw new Error(`${name} download failed: ${response.status}`);
   const data = Buffer.from(await response.arrayBuffer());
   if (createHash('sha256').update(data).digest('hex') !== checksum) {
@@ -45,3 +45,7 @@ await installSkill('ponytail', 'DietrichGebert/ponytail',
 await installSkill('caveman', 'JuliusBrussee/caveman',
   'c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97',
   '415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b');
+await installSkill('humanizer', 'blader/humanizer',
+  'a7d8ee075f06e624024beac0d4485b179a5e16ab',
+  '27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62',
+  'SKILL.md');
