@@ -58,14 +58,18 @@ can send project content to your AI provider.
 
 ## Impeccable
 
-Run `$impeccable init` in a project to capture its design context, then try
-`$impeccable critique`. Automatic hooks are disabled. The bundled launcher
-may download a platform-specific engine on first use.
+Every frontend task requires Impeccable. Invoke `$impeccable` in Codex or
+`/impeccable` in Claude Code. Start a fresh session after setup.
 
-The Apache-2.0 skill under vendor/impeccable comes from the
-[official installer](https://github.com/pbakaus/impeccable)
-(`impeccable@4.13.16 install --providers=codex --global --no-hooks`).
-The engine version is 0.1.51. Existing installations are preserved.
+Setup runs the [official installer](https://github.com/pbakaus/impeccable)
+using the bundled Apache-2.0 launcher (4.13.16, engine 0.1.51). It downloads
+both client skills, registers user-level edit and stop hooks, and trusts
+Impeccable's Codex hooks. Claude also gets a session-start hook. Run
+`node install-impeccable.mjs --repair` to reapply installation and trust.
+Use a separate HOME for fully isolated tests. Run
+`~/.agents/skills/impeccable/scripts/impeccable hooks status` in a project
+and check Codex `/hooks` if findings are missing. Hooks cover supported tool
+events. For shell edits or unsupported events run the detector manually.
 
 ## Alibaba Open Code Review (OCR)
 
@@ -105,16 +109,15 @@ the other installers. Setup also runs this step. Restart the agent or start a
 new session afterward. Run `node agents/test.mjs` for isolated file checks.
 
 - Codex gets the workflow in `$CODEX_HOME/AGENTS.md` (default ~/.codex).
-- When Claude Code is on PATH, it gets the same workflow in
+- Claude Code gets the same workflow in
   `$CLAUDE_CONFIG_DIR/CLAUDE.md` (default ~/.claude), plus Wizard, Writing for
-  Agents and OCR delegation. Use `node install-agents.mjs --claude` to stage
-  these files before installing Claude Code. Other Codex plugins and MCP
+  Agents and OCR delegation. Setup stages these files even before the CLI is installed. Other Codex plugins and MCP
   connections remain client-specific.
 - Existing instructions are retained. Linked instruction files are skipped.
-  A different marked block is preserved for manual comparison with
+  The original unmodified workflow upgrades automatically. Custom blocks are preserved for manual comparison with
   agents/workflow.md. To update or remove it, delete only the section between
   the dev-env workflow markers including the markers. Rerun to reinstall.
-  Existing Claude skill folders are preserved.
+  The three bundled helper skills preserve existing folders.
 
 Adapted from the [shared workflow](https://github.com/jacocanete/dotfiles/tree/2ff5cad/agents)
 and [Claude configuration](https://github.com/jacocanete/dotfiles/tree/2ff5cad/claude).

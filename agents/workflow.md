@@ -4,7 +4,14 @@
 - Before introducing a dependency, check the project's existing utilities and standard library. Use Ponytail for a focused simplification pass when available.
 - For version-sensitive API questions, check the lockfile and consult Context7 for that version when available. Fall back to official docs.
 - For unfamiliar cross-module changes, consult an existing Graphify graph if available. Confirm relationships in current source before editing. Check data-sharing restrictions before generating a graph.
-- For UI changes, use Impeccable when available. Check the rendered result at narrow and wide widths, keyboard navigation, focus states and relevant error states. Report what you could not test.
+
+## Mandatory Impeccable workflow
+
+- Invoke Impeccable before every frontend task, including planning, implementation, bug fixes, reviews, styling, accessibility and UI copy. Use `$impeccable` in Codex or `/impeccable` in Claude Code. Load project context and the relevant playbook before making changes. If the skill is unavailable, restore it or report the blocker before proceeding.
+- Follow the project's design system and the user's brief. Check hierarchy, typography, color, spacing, responsiveness and accessibility. For reviews, report findings without editing unless asked.
+- Before completing frontend changes, critique the result, audit accessibility and polish in scope. Inspect rendered narrow and wide layouts, focus, keyboard interaction and relevant error states. Review automatic design findings. If hooks did not cover an edit, run Impeccable's detector manually on the affected files. Fix confirmed issues and recheck. Report unverified items and never claim a skipped check passed.
+
+## Writing and setup
 - When editing agent instructions, use writing-for-agents if installed. For a repeatable sequence of manual setup steps, consider Wizard. Keep credentials out of scripts and logs.
 - Use Caveman and Humanizer only on request. Preserve exact commands, identifiers and error messages.
 

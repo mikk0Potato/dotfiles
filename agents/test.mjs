@@ -27,3 +27,4 @@ run();
 assert.equal(read(skill),'custom');
 assert.equal(read(codex),edited);
 console.log('Passed preservation, shared instructions and repeat installation checks');
+assert.match(first, /Mandatory Impeccable workflow/);
