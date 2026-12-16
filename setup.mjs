@@ -49,3 +49,24 @@ await installSkill('humanizer', 'blader/humanizer',
   'a7d8ee075f06e624024beac0d4485b179a5e16ab',
   '27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62',
   'SKILL.md');
+
+function run(command, ...args) {
+  const result = spawnSync(command, args, { encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(command + ' failed');
+  return result.stdout.trim();
+}
+
+const version = '0.9.130';
+const bin = run('uv', 'tool', 'dir', '--bin');
+const exe = join(bin, process.platform === 'win32' ? 'graphify.exe' : 'graphify');
+if (!existsSync(exe)) {
+  run('uv', 'tool', 'install', '--python', '3.12', 'graphifyy==' + version);
+}
+if (run(exe, '--version') !== 'graphify ' + version) {
+  throw new Error('Existing Graphify differs from ' + version + '. Preserved it for review.');
+}
+const graphSkill = join(home, 'skills', 'graphify');
+if (!existsSync(graphSkill)) run(exe, 'install', '--platform', 'codex');
+if (!existsSync(join(graphSkill, 'SKILL.md'))) throw new Error('Check Graphify skill installation');
+console.log('Graphify', version, 'available in', bin);

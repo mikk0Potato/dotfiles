@@ -1,6 +1,6 @@
 # Portable Codex environment
 
-Install Git, Node.js 18+ and the Codex CLI on each computer. Check that
+Install Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), Node.js 18+ and the Codex CLI on each computer. Check that
 `codex --version` works in your terminal. You need internet access for Context7.
 
 Clone from a Git remote with `git clone <repo-url> dev-env` or copy the bundle
@@ -45,3 +45,12 @@ commit pinning, checksum verification and existing-directory protection as Ponyt
 Use `$humanizer` to edit a draft for more natural wording. Setup installs the
 standalone [Humanizer skill](https://github.com/blader/humanizer) from a
 pinned commit and verifies its checksum before writing the file.
+
+## Graphify
+
+Setup uses uv to install [Graphify](https://github.com/Graphify-Labs/graphify)
+from the official graphifyy package (0.9.130) with Python 3.12 and registers
+its Codex skill. If your shell cannot find graphify, run `uv tool update-shell`
+and restart the shell. Verify with `graphify --version`. In a new Codex chat
+in a project, use `$graphify .` to build a knowledge graph. Semantic extraction
+can send project content to your AI provider.
