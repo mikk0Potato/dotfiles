@@ -23,3 +23,10 @@ if (!existsSync(target)) {
     { recursive: true, force: false, errorOnExist: true });
   console.log('Installed Open Code Review delegation skill');
 }
+
+const review = join(skills, 'ocr-review');
+if (!existsSync(review)) {
+  cpSync(new URL('./agents/ocr-review/', import.meta.url), review,
+    { recursive: true, force: false, errorOnExist: true });
+  console.log('Installed Codex OCR Review skill');
+}

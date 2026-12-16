@@ -1,0 +1,5 @@
+interface:
+  display_name: "OCR Review"
+  short_description: "Review a workspace, commit or range with Alibaba OCR"
+policy:
+  allow_implicit_invocation: false

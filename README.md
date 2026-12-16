@@ -125,3 +125,11 @@ The workflow uses local tools for scoped review and cleanup. It does not
 enable automatic session recording, remote services, model overrides,
 permission bypasses, shell wrappers or a personal Git identity. Browser QA
 uses available browser tools. Project-specific services stay project-local.
+
+### Codex OCR Review
+
+Run `node install-ocr.mjs` to add the read-only Codex adaptation of
+[Jacocanete's OpenCode command](https://github.com/jacocanete/dotfiles/blob/2ff5cad/opencode/.config/opencode/commands/ocr-review.md).
+Try `$ocr-review workspace`, `$ocr-review --commit HEAD` or
+`$ocr-review --from main --to feature`. Alibaba OCR selects files and rules.
+Codex reviews the changes and reports coverage without applying fixes.
