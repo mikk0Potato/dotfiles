@@ -73,3 +73,4 @@ console.log('Graphify', version, 'available in', bin);
 await import('./install-impeccable.mjs');
 await import('./install-ocr.mjs');
 await import('./install-mattpocock.mjs');
+await import('./install-jq.mjs');

@@ -1,6 +1,6 @@
 # Portable Codex environment
 
-Install Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), Node.js 18+ and the Codex CLI on each computer. Check that
+Install Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), Node.js 18.19+ with npm and the Codex CLI on each computer. Check that
 `codex --version` works in your terminal. You need internet access for Context7.
 
 Clone from a Git remote with `git clone <repo-url> dev-env` or copy the bundle
@@ -8,6 +8,7 @@ onto the new machine and run `git clone dev-env.bundle dev-env`. Then run
 
 ```
 cd dev-env
+node check.mjs
 node setup.mjs
 codex mcp get context7
 ```
@@ -83,3 +84,16 @@ interactive Bash guides for steps that require human input. Both are bundled
 from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3)
 under the MIT license. To install just these two offline, run
 `node install-mattpocock.mjs`. Existing skill folders are preserved.
+
+## Terminal tools
+
+Run `node check.mjs` before setup to check prerequisites without changing files.
+Inspired by the [dotfiles package list](https://github.com/jacocanete/dotfiles/blob/2ff5cad/packages-home-dev.txt),
+setup installs [jq 1.8.2](https://github.com/jqlang/jq/releases/tag/jq-1.8.2)
+if missing on macOS or Linux (x64 or ARM64). It verifies the download and
+uses ~/.local/bin. Keep that directory on PATH. To install only jq use
+`node install-jq.mjs`. To inspect review metadata in a Git repository run
+
+```sh
+ocr delegate preview --commit HEAD --format json | jq '{mode, commit}'
+```
