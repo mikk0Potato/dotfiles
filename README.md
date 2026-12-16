@@ -26,3 +26,10 @@ A bundle is a snapshot. To refresh it from this repository run
 To unregister Context7 run `codex mcp remove context7`.
 
 [Context7 installation guide](https://context7.com/docs/installation)
+
+## Ponytail
+
+Setup also downloads the [Ponytail skill](https://github.com/DietrichGebert/ponytail)
+from GitHub at a pinned commit and verifies its SHA-256 checksum. It skips
+existing Ponytail directories. Invoke `$ponytail` in Codex to request simpler
+solutions. The standalone skill omits the plugin's automatic hooks.
