@@ -33,3 +33,9 @@ Setup also downloads the [Ponytail skill](https://github.com/DietrichGebert/pony
 from GitHub at a pinned commit and verifies its SHA-256 checksum. It skips
 existing Ponytail directories. Invoke `$ponytail` in Codex to request simpler
 solutions. The standalone skill omits the plugin's automatic hooks.
+
+## Caveman
+
+Invoke `$caveman` for terse answers. Setup installs the standalone
+[Caveman skill](https://github.com/JuliusBrussee/caveman) with the same
+commit pinning, checksum verification and existing-directory protection as Ponytail.

@@ -22,19 +22,26 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const home = process.env.CODEX_HOME || join(homedir(), '.codex');
-const skill = join(home, 'skills', 'ponytail');
-if (existsSync(skill)) {
-  console.log('Existing Ponytail directory preserved:', skill);
-} else {
-  const revision = 'c01848810e995f356b91dfcf5d1d24fa8c5dda67';
-  const response = await fetch(`https://raw.githubusercontent.com/DietrichGebert/ponytail/${revision}/skills/ponytail/SKILL.md`);
-  if (!response.ok) throw new Error('Ponytail download failed: ' + response.status);
+async function installSkill(name, repo, revision, checksum) {
+  const skill = join(home, 'skills', name);
+  if (existsSync(skill)) {
+    console.log('Preserved existing directory:', skill);
+    return;
+  }
+  const response = await fetch(`https://raw.githubusercontent.com/${repo}/${revision}/skills/${name}/SKILL.md`);
+  if (!response.ok) throw new Error(`${name} download failed: ${response.status}`);
   const data = Buffer.from(await response.arrayBuffer());
-  if (createHash('sha256').update(data).digest('hex') !==
-      '9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509') {
-    throw new Error('Ponytail checksum mismatch');
+  if (createHash('sha256').update(data).digest('hex') !== checksum) {
+    throw new Error(`${name} checksum mismatch`);
   }
   mkdirSync(skill, { recursive: true });
   writeFileSync(join(skill, 'SKILL.md'), data, { flag: 'wx' });
-  console.log('Installed Ponytail');
+  console.log('Installed', name);
 }
+
+await installSkill('ponytail', 'DietrichGebert/ponytail',
+  'c01848810e995f356b91dfcf5d1d24fa8c5dda67',
+  '9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509');
+await installSkill('caveman', 'JuliusBrussee/caveman',
+  'c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97',
+  '415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b');
