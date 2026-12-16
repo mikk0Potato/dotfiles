@@ -54,3 +54,14 @@ its Codex skill. If your shell cannot find graphify, run `uv tool update-shell`
 and restart the shell. Verify with `graphify --version`. In a new Codex chat
 in a project, use `$graphify .` to build a knowledge graph. Semantic extraction
 can send project content to your AI provider.
+
+## Impeccable
+
+Run `$impeccable init` in a project to capture its design context, then try
+`$impeccable critique`. Automatic hooks are disabled. The bundled launcher
+may download a platform-specific engine on first use.
+
+The Apache-2.0 skill under vendor/impeccable comes from the
+[official installer](https://github.com/pbakaus/impeccable)
+(`impeccable@4.13.16 install --providers=codex --global --no-hooks`).
+The engine version is 0.1.51. Existing installations are preserved.
