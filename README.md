@@ -97,3 +97,28 @@ uses ~/.local/bin. Keep that directory on PATH. To install only jq use
 ```sh
 ocr delegate preview --commit HEAD --format json | jq '{mode, commit}'
 ```
+
+## Codex and Claude Code
+
+Run `node install-agents.mjs` to apply the shared instructions without running
+the other installers. Setup also runs this step. Restart the agent or start a
+new session afterward. Run `node agents/test.mjs` for isolated file checks.
+
+- Codex gets the workflow in `$CODEX_HOME/AGENTS.md` (default ~/.codex).
+- When Claude Code is on PATH, it gets the same workflow in
+  `$CLAUDE_CONFIG_DIR/CLAUDE.md` (default ~/.claude), plus Wizard, Writing for
+  Agents and OCR delegation. Use `node install-agents.mjs --claude` to stage
+  these files before installing Claude Code. Other Codex plugins and MCP
+  connections remain client-specific.
+- Existing instructions are retained. Linked instruction files are skipped.
+  A different marked block is preserved for manual comparison with
+  agents/workflow.md. To update or remove it, delete only the section between
+  the dev-env workflow markers including the markers. Rerun to reinstall.
+  Existing Claude skill folders are preserved.
+
+Adapted from the [shared workflow](https://github.com/jacocanete/dotfiles/tree/2ff5cad/agents)
+and [Claude configuration](https://github.com/jacocanete/dotfiles/tree/2ff5cad/claude).
+The workflow uses local tools for scoped review and cleanup. It does not
+enable automatic session recording, remote services, model overrides,
+permission bypasses, shell wrappers or a personal Git identity. Browser QA
+uses available browser tools. Project-specific services stay project-local.
