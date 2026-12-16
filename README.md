@@ -65,3 +65,13 @@ The Apache-2.0 skill under vendor/impeccable comes from the
 [official installer](https://github.com/pbakaus/impeccable)
 (`impeccable@4.13.16 install --providers=codex --global --no-hooks`).
 The engine version is 0.1.51. Existing installations are preserved.
+
+## Alibaba Open Code Review (OCR)
+
+Use Git 2.41+ and Node.js with npm on your PATH. Setup preserves an existing
+Alibaba CLI or installs @alibaba-group/open-code-review@1.14.14 globally via npm.
+On Windows, use WSL for this setup. The Apache-2.0 delegation skill in
+vendor/open-code-review comes from [Alibaba's repository](https://github.com/alibaba/open-code-review/tree/539d12b532b8eab995ed6ca3b1027f83fc0d5d92/skills/open-code-review-delegate).
+Try `$open-code-review-delegate review my changes` in Codex. This mode
+uses your coding agent without a separate OCR provider key. Test file selection
+in a repository with `ocr delegate preview --commit HEAD`.

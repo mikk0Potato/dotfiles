@@ -71,3 +71,4 @@ if (!existsSync(graphSkill)) run(exe, 'install', '--platform', 'codex');
 if (!existsSync(join(graphSkill, 'SKILL.md'))) throw new Error('Check Graphify skill installation');
 console.log('Graphify', version, 'available in', bin);
 await import('./install-impeccable.mjs');
+await import('./install-ocr.mjs');
