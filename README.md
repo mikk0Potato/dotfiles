@@ -1,0 +1,28 @@
+# Portable Codex environment
+
+Install Git, Node.js 18+ and the Codex CLI on each computer. Check that
+`codex --version` works in your terminal. You need internet access for Context7.
+
+Clone from a Git remote with `git clone <repo-url> dev-env` or copy the bundle
+onto the new machine and run `git clone dev-env.bundle dev-env`. Then run
+
+```
+cd dev-env
+node setup.mjs
+codex mcp get context7
+```
+
+Setup registers the hosted Context7 MCP server for your Codex user across
+projects. It preserves existing entries and stops on conflicts. Complete any
+sign-in prompt locally. Never commit credentials or your Codex home directory.
+
+Restart Codex and ask “Use Context7 to look up the React useState documentation.”
+Check for a successful Context7 tool call. Registration alone checks only local settings.
+
+For updates from a hosted remote run `git pull --ff-only` and rerun setup.
+A bundle is a snapshot. To refresh it from this repository run
+`git bundle create ../dev-env.bundle main HEAD` after committing changes.
+
+To unregister Context7 run `codex mcp remove context7`.
+
+[Context7 installation guide](https://context7.com/docs/installation)
